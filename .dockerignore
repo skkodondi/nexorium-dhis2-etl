@@ -1,0 +1,28 @@
+# Exclude real credentials.
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Exclude Python environments and caches.
+.venv/
+.venv-bigdata/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Exclude backup files.
+*.bak
+*_backup*.py
+*.before_*.py
+
+# Exclude large DHIS2 exports and temporary data.
+dataValues_*.csv
+*.tmp
+
+# Exclude logs and development files.
+logs/*
+.git/
+.vscode/
+.ipynb_checkpoints/
+*.Zone.Identifier

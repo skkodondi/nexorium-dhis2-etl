@@ -1,0 +1,11 @@
+facility_id,facility_name,region,reporting_month,population,tb_cases,hiv_tests,positive_results
+F001,Central Hospital,Central,202501,120000,45,320,28
+F002,North Clinic,North,202501,45000,18,150,12
+F003,East Hospital,East,202501,90000,32,240,19
+F004,West Clinic,West,202501,38000,12,110,8
+F005,South Hospital,South,202501,105000,39,290,25
+F001,Central Hospital,Central,202502,120000,41,330,24
+F002,North Clinic,North,202502,45000,21,160,14
+F003,East Hospital,East,202502,90000,29,250,17
+F004,West Clinic,West,202502,38000,15,120,10
+F005,South Hospital,South,202502,105000,35,300,22

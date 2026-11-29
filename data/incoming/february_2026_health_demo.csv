@@ -1,0 +1,4 @@
+facility_id,facility_name,region,reporting_month,population,tb_cases,hiv_tests,positive_results
+FAC001,Central Hospital,Central,2026-02,45000,32,250,25
+FAC002,North Clinic,Northern,2026-02,30000,15,180,18
+FAC003,South Hospital,Southern,2026-02,38000,21,220,22

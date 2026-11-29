@@ -1,0 +1,45 @@
+sources:
+  example_csv:
+    type: csv
+    enabled: false
+    path: data/incoming/example.csv
+  example_excel:
+    type: excel
+    enabled: false
+    path: data/incoming/example.xlsx
+    sheet_name: 0
+  example_postgres:
+    type: database
+    enabled: false
+    url_env: SOURCE_POSTGRES_URL
+    query: SELECT * FROM public.source_table
+  example_sqlserver:
+    type: database
+    enabled: false
+    url_env: SOURCE_SQLSERVER_URL
+    query: SELECT * FROM dbo.source_table
+  example_mysql:
+    type: database
+    enabled: false
+    url_env: SOURCE_MYSQL_URL
+    query: SELECT * FROM source_table
+  example_kobo_odk:
+    type: rest_json
+    enabled: false
+    url_env: KOBO_ODK_EXPORT_URL
+    token_env: KOBO_ODK_TOKEN
+    records_path: results
+  demo_health_csv:
+    type: csv
+    enabled: true
+    path: data/incoming/health_facility_monthly.csv
+  demo_health_excel:
+    type: excel
+    enabled: true
+    path: data/incoming/health_facility_monthly.xlsx
+    sheet_name: Monthly_Data
+  demo_rest_api:
+    type: rest_json
+    enabled: true
+    url_env: REST_DEMO_URL
+    records_path: ''

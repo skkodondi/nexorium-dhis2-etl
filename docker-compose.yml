@@ -1,0 +1,53 @@
+services:
+
+  # Separate PostgreSQL database for the Docker ETL installation.
+  db:
+    image: postgres:16
+    container_name: nexorium-etl-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      # Preserve database records when containers restart.
+      - warehouse_data:/var/lib/postgresql/data
+    healthcheck:
+      # Wait until PostgreSQL is ready to accept connections.
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ETL application and executive dashboard.
+  app:
+    build: .
+    container_name: nexorium-etl-app
+    restart: unless-stopped
+    env_file:
+      - .env.docker
+    environment:
+      # Connect to the PostgreSQL service above.
+      WAREHOUSE_HOST: db
+      WAREHOUSE_PORT: 5432
+    ports:
+      # Host port 8503 maps to Streamlit port 8501.
+      - "8503:8501"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      # Preserve uploaded files and application logs.
+      - etl_uploads:/app/data/incoming
+      - etl_logs:/app/logs
+    command: >
+      sh -c "python main.py init-db &&
+             streamlit run app_executive.py
+             --server.address=0.0.0.0
+             --server.port=8501"
+
+# Persistent Docker storage.
+volumes:
+  warehouse_data:
+  etl_uploads:
+  etl_logs:

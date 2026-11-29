@@ -1,0 +1,49 @@
+# Protect environment files and credentials.
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Exclude Python virtual environments.
+.venv/
+.venv-bigdata/
+venv/
+
+# Exclude Python caches and test caches.
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Exclude temporary files and backups.
+*.bak
+*_backup*.py
+main_backup*.py
+*.Zone.Identifier
+.DS_Store
+
+# Exclude uploaded and generated datasets by default.
+data/incoming/*
+data/outgoing/*
+
+# Allow only the small demonstration datasets.
+!data/incoming/health_facility_monthly.csv
+!data/incoming/health_facility_monthly.xlsx
+!data/incoming/february_2026_health_demo.csv
+
+# Exclude generated logs.
+logs/*
+*.log
+
+# Exclude development-agent configuration.
+.agents/
+
+# Exclude all backup and pre-edit copies.
+*.backup*
+*_pre_edit*.py
+*.before_*.py
+
+# Exclude Windows downloaded-file metadata.
+*:Zone.Identifier
+
+# Exclude installation documentation pending privacy review.
+DHIS2_Integration_Phase1_Installation_Guide.docx

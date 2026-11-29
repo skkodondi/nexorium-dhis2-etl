@@ -1,0 +1,2 @@
+source_name,source_data_element_field,source_org_unit_field,source_period_field,source_value_field,dhis2_data_element,dhis2_org_unit,dhis2_period,dhis2_category_option_combo,dhis2_attribute_option_combo
+# Replace this example row with real source-to-DHIS2 mappings before importing.
